@@ -1,0 +1,323 @@
+:root {
+    --md-sys-color-primary: #6750A4;
+    --md-sys-color-on-primary: #FFFFFF;
+    --md-sys-color-primary-container: #EADDFF;
+    --md-sys-color-on-primary-container: #21005D;
+    --md-sys-color-secondary: #625B71;
+    --md-sys-color-secondary-container: #E8DEF8;
+    --md-sys-color-on-secondary-container: #1D192B;
+    --md-sys-color-background: #FFFBFE;
+    --md-sys-color-on-background: #1C1B1F;
+    --md-sys-color-surface: #FFFBFE;
+    --md-sys-color-surface-variant: #E7E0EC;
+    --md-sys-color-on-surface: #1C1B1F;
+    --md-sys-color-outline: #79747E;
+    --md-sys-elevation-1: 0px 1px 3px 1px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.3);
+    --md-sys-elevation-2: 0px 2px 6px 2px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.3);
+    --radius-l: 16px;
+    --radius-m: 12px;
+    --radius-s: 8px;
+    --radius-pill: 100px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--md-sys-color-background);
+    color: var(--md-sys-color-on-background);
+    min-height: 100vh;
+    padding-bottom: 88px;
+    /* Space for Nav Bar */
+}
+
+/* Header */
+header {
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    padding: 1rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--md-sys-color-surface-variant);
+}
+
+h1 {
+    font-size: 1.375rem;
+    font-weight: 400;
+    color: var(--md-sys-color-on-surface);
+}
+
+#status-indicator {
+    font-size: 0.75rem;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    font-weight: 500;
+}
+
+#status-indicator.offline {
+    background: #FFDAD6;
+    color: #410002;
+}
+
+/* Main Content */
+main {
+    padding: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeUp 0.3s cubic-bezier(0.2, 0.0, 0, 1.0);
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Cards */
+.card {
+    background: var(--md-sys-color-surface);
+    border-radius: var(--radius-l);
+    padding: 1.5rem;
+    box-shadow: var(--md-sys-elevation-1);
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--md-sys-color-surface-variant);
+}
+
+h2 {
+    color: var(--md-sys-color-primary);
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+/* Forms */
+input,
+select {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+    /* Material Text Field shape */
+    border: 1px solid var(--md-sys-color-outline);
+    background: var(--md-sys-color-surface);
+    font-size: 1rem;
+    color: var(--md-sys-color-on-surface);
+    transition: 0.2s;
+}
+
+input:focus {
+    border-color: var(--md-sys-color-primary);
+    border-width: 2px;
+    outline: none;
+    background: var(--md-sys-color-surface);
+}
+
+/* Buttons */
+button {
+    cursor: pointer;
+    font-weight: 500;
+    border-radius: var(--radius-pill);
+    border: none;
+    padding: 12px 24px;
+    font-size: 0.9rem;
+    transition: 0.2s;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    width: 100%;
+    box-shadow: var(--md-sys-elevation-1);
+}
+
+.btn-primary:active {
+    box-shadow: none;
+    background: rgba(103, 80, 164, 0.88);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--md-sys-color-primary);
+    border: 1px solid var(--md-sys-color-outline);
+    width: 100%;
+}
+
+/* Station Grid */
+.station-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 1rem;
+}
+
+.station-btn {
+    background: var(--md-sys-color-surface-variant);
+    color: var(--md-sys-color-on-surface);
+    padding: 1rem;
+    font-size: 0.9rem;
+    border-radius: var(--radius-m);
+    text-transform: capitalize;
+}
+
+.station-btn.active {
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    font-weight: 600;
+    border: 1px solid var(--md-sys-color-primary);
+}
+
+/* Results */
+.result-box {
+    padding: 1rem;
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    border-radius: var(--radius-m);
+    margin-top: 1rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Fixed Bottom Navigation (Material 3 Navigation Bar) */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--md-sys-color-surface);
+    /* MD3 uses surface color usually */
+    background: #F3EDF7;
+    /* MD3 Navigation Bar color */
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 0 16px 0;
+    /* Extra padding for bottom safe area */
+    z-index: 1000;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+.nav-btn {
+    background: none;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.75rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 0;
+    width: 64px;
+    gap: 4px;
+    color: #49454F;
+}
+
+.nav-btn .material-icons {
+    font-size: 24px;
+    padding: 4px 20px;
+    border-radius: 16px;
+    transition: 0.2s;
+}
+
+.nav-btn.active {
+    color: var(--md-sys-color-on-surface);
+    font-weight: 600;
+}
+
+.nav-btn.active .material-icons {
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+}
+
+/* Table */
+.table-container {
+    overflow-x: auto;
+    border: 1px solid var(--md-sys-color-outline);
+    border-radius: var(--radius-m);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+th {
+    background: var(--md-sys-color-surface-variant);
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface);
+}
+
+td {
+    padding: 12px;
+    border-top: 1px solid var(--md-sys-color-surface-variant);
+    color: var(--md-sys-color-on-surface);
+}
+
+/* Stats */
+.stats-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat-item {
+    flex: 1;
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    padding: 1rem;
+    border-radius: var(--radius-m);
+    text-align: center;
+}
+
+.stat-val {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+/* Scanner */
+#reader,
+#attendance-reader {
+    width: 100%;
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    background: black;
+    margin-bottom: 1rem;
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ELEVATE'26 Attendance</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>ELEVATE'26</h1>
+            <div id="status-indicator" class="offline">OFFLINE</div>
+        </header>
+
+        <main id="main-content">
+            <!-- Tab 1: Home/Scan -->
+            <section id="tab-home" class="tab-content active">
+                <div class="card">
+                    <h2>Scan ID</h2>
+                    <div id="reader"></div>
+                    <div id="scan-result" class="result-box">Ready to scan...</div>
+                </div>
+            </section>
+
+            <!-- Tab 2: Registration -->
+            <section id="tab-register" class="tab-content">
+                <div class="card">
+                    <h2>Link ID</h2>
+                    <form id="link-form">
+                        <input type="text" id="reg-qr-id" placeholder="Scan QR first" readonly required>
+                        <input type="text" id="reg-name" placeholder="Full Name" required>
+                        <input type="email" id="reg-email" placeholder="Email (Optional)">
+                        <button type="submit" class="btn-primary">LINK ID</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Tab 3: Attendance -->
+            <section id="tab-attendance" class="tab-content">
+                <div class="card">
+                    <h2>Mark Attendance</h2>
+                    <div class="station-selector">
+                        <button class="station-btn active" data-event="breakfast">Breakfast</button>
+                        <button class="station-btn" data-event="lunch">Lunch</button>
+                        <button class="station-btn" data-event="snacks">Snacks</button>
+                        <button class="station-btn" data-event="main">Main Event</button>
+                    </div>
+                    <button id="btn-add-event" class="btn-secondary" style="margin-bottom: 1rem;">+ Add Station</button>
+                    <div id="attendance-reader"></div>
+                    <div id="attendance-result" class="result-box">Select station & scan</div>
+                </div>
+            </section>
+
+            <!-- Tab 4: Reports -->
+            <section id="tab-reports" class="tab-content">
+                <div class="card">
+                    <h2>Live Reports</h2>
+
+                    <input type="text" id="search-input" placeholder="Search Name or ID..."
+                        style="margin-bottom: 1rem;">
+
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <span class="stat-val" id="total-participants">0</span>
+                            <span class="stat-label">Participants</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-val" id="total-scans">0</span>
+                            <span class="stat-label">Total Scans</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem; height: 200px;">
+                        <canvas id="attendance-chart"></canvas>
+                    </div>
+
+                    <div class="table-container">
+                        <table id="report-table">
+                            <thead>
+                                <tr>
+                                    <th>QR</th>
+                                    <th>Name</th>
+                                    <th>B</th>
+                                    <th>L</th>
+                                    <th>S</th>
+                                    <th>M</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <button id="btn-export" class="btn-secondary">Export CSV</button>
+                </div>
+            </section>
+        </main>
+
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-target="tab-home"><span
+                    class="material-icons">qr_code_scanner</span>Scan</button>
+            <button class="nav-btn" data-target="tab-register"><span
+                    class="material-icons">person_add</span>Link</button>
+            <button class="nav-btn" data-target="tab-attendance"><span
+                    class="material-icons">check_circle</span>Attend</button>
+            <button class="nav-btn" data-target="tab-reports"><span
+                    class="material-icons">analytics</span>Reports</button>
+        </nav>
+    </div>
+
+    <script type="module" src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js')
+                .then(() => console.log('SW Registered'))
+                .catch(err => console.log('SW Fail', err));
+        }
+    </script>
+</body>
+
+</html>
